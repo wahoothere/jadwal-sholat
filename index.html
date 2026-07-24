@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Jadwal Sholat</title>
+    
+    <!-- Meta tag untuk PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#059669">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Memanggil file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mobile-container">
+        
+        <!-- Header -->
+        <header>
+            <div class="location">📍 <span id="location-text">Mencari lokasi...</span></div>
+            <div class="date"><span id="date-masehi">Memuat...</span> | <span id="date-hijriah">...</span></div>
+        </header>
+
+        <!-- ================= LAYAR 1: BERANDA ================= -->
+        <div id="beranda-view" style="display: block;">
+            <!-- Highlight Card -->
+            <div class="highlight-card">
+                <h3>Menuju <span id="next-prayer-title">...</span></h3>
+                <div class="countdown" id="timer">--:--:--</div>
+                <p><span id="next-prayer-subtitle">...</span> pukul <span id="next-prayer-time">--:--</span></p>
+            </div>
+
+            <!-- Schedule List -->
+            <div class="schedule-container">
+                <div class="schedule-title">Jadwal Hari Ini</div>
+                <div class="schedule-item" id="item-imsak">
+                    <div class="time-info"><span>🌙</span> Imsak</div>
+                    <div><span id="time-imsak">--:--</span> <span class="bell-icon" id="bell-imsak" onclick="toggleBell('imsak')">🔕</span></div>
+                </div>
+                <div class="schedule-item" id="item-subuh">
+                    <div class="time-info"><span>🕌</span> Subuh</div>
+                    <div><span id="time-subuh">--:--</span> <span class="bell-icon" id="bell-subuh" onclick="toggleBell('subuh')">🔔</span></div>
+                </div>
+                <div class="schedule-item" id="item-terbit">
+                    <div class="time-info"><span>☀️</span> Terbit</div>
+                    <div><span id="time-terbit">--:--</span> <span class="bell-icon" id="bell-terbit" onclick="toggleBell('terbit')">🔕</span></div>
+                </div>
+                <div class="schedule-item" id="item-dzuhur">
+                    <div class="time-info"><span>☀️</span> Dzuhur</div>
+                    <div><span id="time-dzuhur">--:--</span> <span class="bell-icon" id="bell-dzuhur" onclick="toggleBell('dzuhur')">🔔</span></div>
+                </div>
+                <div class="schedule-item" id="item-ashar">
+                    <div class="time-info"><span>🌤️</span> Ashar</div>
+                    <div><span id="time-ashar">--:--</span> <span class="bell-icon" id="bell-ashar" onclick="toggleBell('ashar')">🔔</span></div>
+                </div>
+                <div class="schedule-item" id="item-maghrib">
+                    <div class="time-info"><span>🌅</span> Maghrib</div>
+                    <div><span id="time-maghrib">--:--</span> <span class="bell-icon" id="bell-maghrib" onclick="toggleBell('maghrib')">🔔</span></div>
+                </div>
+                <div class="schedule-item" id="item-isya">
+                    <div class="time-info"><span>🌌</span> Isya</div>
+                    <div><span id="time-isya">--:--</span> <span class="bell-icon" id="bell-isya" onclick="toggleBell('isya')">🔔</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LAYAR 2: KIBLAT ================= -->
+        <div id="kiblat-view" class="view-section">
+            <h2 class="view-title">Arah Kiblat</h2>
+            <div class="compass-circle">
+                <div id="compass-needle" class="compass-needle"></div>
+                <div class="compass-center"></div>
+            </div>
+            <p id="kiblat-status" class="status-text">Menunggu kalibrasi sensor GPS...</p>
+            <button id="btn-ios-permission" class="btn-primary" style="display:none;">Mulai Sensor Kompas</button>
+        </div>
+
+        <!-- ================= LAYAR 3: DOA ================= -->
+        <div id="doa-view" class="view-section">
+            <h2 class="view-title">Inspirasi Harian</h2>
+            <div class="doa-card">
+                <h3 id="doa-title" class="doa-title">Memuat...</h3>
+                <p id="doa-arabic" class="doa-arabic">...</p>
+                <p id="doa-translation" class="doa-translation">...</p>
+            </div>
+            <button class="btn-primary" onclick="generateRandomDoa()">🔄 Tampilkan Lainnya</button>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" id="nav-beranda" onclick="switchView('beranda')">
+                <span class="nav-icon">🏠</span><span>Beranda</span>
+            </div>
+            <div class="nav-item" id="nav-kiblat" onclick="switchView('kiblat')">
+                <span class="nav-icon">🧭</span><span>Kiblat</span>
+            </div>
+            <div class="nav-item" id="nav-doa" onclick="switchView('doa')">
+                <span class="nav-icon">🤲</span><span>Doa</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">⚙️</span><span>Setelan</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Audio Player untuk Adzan (Sembunyikan) -->
+    <audio id="adzan-audio" src="adzan.mp3" preload="none"></audio>
+
+    <!-- Memanggil file JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
